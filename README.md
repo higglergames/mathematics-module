@@ -1,2 +1,1 @@
-# mathematics-module
-Mathematics Module
+# Mathematics Module
