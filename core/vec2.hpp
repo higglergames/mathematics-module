@@ -4,9 +4,6 @@ namespace core
 {
     struct vec2
     {
-        float x;
-        float y;
-
         [[nodiscard]] constexpr vec2 operator+(const vec2& other) const
         {
             return
@@ -33,5 +30,8 @@ namespace core
                 .y = y * scalar
             };
         }
+
+        float x;
+        float y;
     };
 }
