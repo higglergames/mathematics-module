@@ -1,6 +1,6 @@
 #pragma once
 
-namespace core
+namespace math
 {
     inline constexpr auto pi = std::numbers::pi_v<float>;
 }

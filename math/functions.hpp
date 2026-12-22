@@ -2,7 +2,7 @@
 
 #include "constants.hpp"
 
-namespace core
+namespace math
 {
     [[nodiscard]] constexpr float radians(const float degrees) noexcept
     {
