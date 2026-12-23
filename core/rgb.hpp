@@ -2,10 +2,12 @@
 
 namespace core
 {
+    template <typename type>
+    requires std::same_as<type, float> || std::same_as<type, std::uint8_t>
     struct rgb
     {
-        float r;
-        float g;
-        float b;
+        type r;
+        type g;
+        type b;
     };
 }
