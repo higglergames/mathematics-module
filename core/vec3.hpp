@@ -6,7 +6,7 @@ namespace core
 {
     struct vec3
     {
-        [[nodiscard]] constexpr vec3 operator+(const vec3& other) const
+        [[nodiscard]] constexpr vec3 operator+(const vec3& other) const noexcept
         {
             return
             {
@@ -16,7 +16,7 @@ namespace core
             };
         }
 
-        [[nodiscard]] constexpr vec3 operator-(const vec3& other) const
+        [[nodiscard]] constexpr vec3 operator-(const vec3& other) const noexcept
         {
             return
             {
@@ -26,7 +26,7 @@ namespace core
             };
         }
 
-        [[nodiscard]] constexpr vec3 operator*(const float scalar) const
+        [[nodiscard]] constexpr vec3 operator*(const float scalar) const noexcept
         {
             return
             {
@@ -36,7 +36,26 @@ namespace core
             };
         }
 
-        [[nodiscard]] constexpr vec3 normalized() const
+        [[nodiscard]] constexpr vec3 operator/(const float scalar) const noexcept
+        {
+            return
+            {
+                .x = x / scalar,
+                .y = y / scalar,
+                .z = z / scalar
+            };
+        }
+
+        constexpr vec3& operator+=(const vec3& other) noexcept
+        {
+            x += other.x;
+            y += other.y;
+            z += other.z;
+
+            return *this;
+        }
+
+        [[nodiscard]] constexpr vec3 normalized() const noexcept
         {
             const auto current_length = length();
 
@@ -45,12 +64,17 @@ namespace core
                 return *this;
             }
 
-            return *this * (1.0f / current_length);
+            return *this / current_length;
         }
 
-        [[nodiscard]] constexpr float length() const
+        [[nodiscard]] constexpr float length_squared() const noexcept
         {
-            return math::sqrt(x * x + y * y + z * z);
+            return x * x + y * y + z * z;
+        }
+
+        [[nodiscard]] constexpr float length() const noexcept
+        {
+            return math::sqrt(length_squared());
         }
 
         float x;
@@ -58,7 +82,7 @@ namespace core
         float z;
     };
 
-    [[nodiscard]] constexpr vec3 cross(const vec3& a, const vec3& b)
+    [[nodiscard]] constexpr vec3 cross(const vec3& a, const vec3& b) noexcept
     {
         return
         {
@@ -68,7 +92,7 @@ namespace core
         };
     }
 
-    [[nodiscard]] constexpr float dot(const vec3& a, const vec3& b)
+    [[nodiscard]] constexpr float dot(const vec3& a, const vec3& b) noexcept
     {
         return a.x * b.x + a.y * b.y + a.z * b.z;
     }
