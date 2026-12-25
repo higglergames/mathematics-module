@@ -13,4 +13,9 @@ namespace math
     {
         return radians * (180.0f / pi);
     }
+
+    [[nodiscard]] constexpr float sqrt(const float value) noexcept
+    {
+        return std::sqrt(value);
+    }
 }
