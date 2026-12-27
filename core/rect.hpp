@@ -4,6 +4,7 @@ namespace core
 {
     // TODO make it template maybe? to be used with int and float as well?
     // TODO make it with min and max (vec2)? on containts and overlaps it would be faster?
+    // TODO maybe used just for floats?
     struct rect
     {
         [[nodiscard]] constexpr int32_t right() const
