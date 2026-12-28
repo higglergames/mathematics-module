@@ -17,12 +17,14 @@ namespace core
             return y + height;
         }
 
+        // TODO this should go into the physics?
         [[nodiscard]] constexpr bool overlaps(const rect& other) const
         {
             return x < other.right()  && other.x < right() &&
                    y < other.bottom() && other.y < bottom();
         }
 
+        // TODO this should go into the physics?
         [[nodiscard]] constexpr bool contains(const rect& other) const
         {
             return other.x >= x && other.y >= y && other.right() <= right() && other.bottom() <= bottom();

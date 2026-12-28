@@ -82,6 +82,7 @@ namespace core
         float z;
     };
 
+    // TODO move this into a file?
     [[nodiscard]] constexpr vec3 cross(const vec3& a, const vec3& b) noexcept
     {
         return
@@ -92,6 +93,7 @@ namespace core
         };
     }
 
+    // TODO move this into a file?
     [[nodiscard]] constexpr float dot(const vec3& a, const vec3& b) noexcept
     {
         return a.x * b.x + a.y * b.y + a.z * b.z;
