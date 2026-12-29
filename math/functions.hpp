@@ -18,4 +18,19 @@ namespace math
     {
         return std::sqrt(value);
     }
+
+    [[nodiscard]] constexpr float sin(const float radians) noexcept
+    {
+        return std::sin(radians);
+    }
+
+    [[nodiscard]] constexpr float cos(const float radians) noexcept
+    {
+        return std::cos(radians);
+    }
+
+    [[nodiscard]] constexpr float tan(const float radians) noexcept
+    {
+        return std::tan(radians);
+    }
 }

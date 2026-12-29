@@ -39,6 +39,14 @@ namespace core
             return *this;
         }
 
+        constexpr vec2& operator-=(const vec2& other) noexcept
+        {
+            x -= other.x;
+            y -= other.y;
+
+            return *this;
+        }
+
         float x;
         float y;
     };
