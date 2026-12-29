@@ -55,6 +55,15 @@ namespace core
             return *this;
         }
 
+        constexpr vec3& operator-=(const vec3& other) noexcept
+        {
+            x -= other.x;
+            y -= other.y;
+            z -= other.z;
+
+            return *this;
+        }
+
         [[nodiscard]] constexpr vec3 normalized() const noexcept
         {
             const auto current_length = length();
